@@ -1,0 +1,85 @@
+:root {
+  --bg-page: #e9f0f9;
+  --bg-page-deep: #d9e5f5;
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-strong: #ffffff;
+  --border-soft: rgba(130, 149, 182, 0.24);
+  --text-strong: #10233f;
+  --text-soft: #53647f;
+  --text-muted: #7d8eaa;
+  --accent: #1d6fff;
+  --accent-strong: #0f52c6;
+  --shadow-card:
+    0 30px 80px rgba(47, 84, 135, 0.12),
+    0 10px 24px rgba(23, 46, 79, 0.08);
+  --shadow-elevated:
+    0 28px 60px rgba(7, 18, 38, 0.32),
+    0 10px 24px rgba(7, 18, 38, 0.22);
+  --font-sans:
+    'Sora', 'Avenir Next', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--text-strong);
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.85), transparent 30%),
+    linear-gradient(180deg, var(--bg-page), var(--bg-page-deep));
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100svh;
+}
+
+body,
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+#root {
+  min-height: 100svh;
+}
+
+@media (max-width: 760px) {
+  :root {
+    font-size: 15px;
+  }
+}

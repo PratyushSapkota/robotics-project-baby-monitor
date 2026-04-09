@@ -1,0 +1,98 @@
+#include <DHT.h>
+#include <DHT_U.h>
+#include <EspMQTTClient.h>
+
+#define DHTTYPE DHT11
+
+EspMQTTClient client(
+  "Pranjal_Home_2.4",
+  "Pranjalbabu@123",
+  "192.168.1.107",
+  "node-1");
+
+unsigned long lastMsg = 0;
+const int messageFreq = 5;
+
+// pins
+const int RED_LED = D8;
+const int YELLOW_LED = D7;
+const int DHT_PIN = D2;
+
+// sensor variables
+float temp = 0;
+float hum = 0;
+
+DHT dht(DHT_PIN, DHTTYPE);
+
+void setup() {
+  Serial.begin(115200);
+  delay(1000);
+  Serial.println();
+  Serial.println("Booting...");
+
+  dht.begin();
+
+  pinMode(RED_LED, OUTPUT);
+  digitalWrite(RED_LED, LOW);
+
+  pinMode(YELLOW_LED, OUTPUT);
+  digitalWrite(YELLOW_LED, HIGH);
+
+  client.enableDebuggingMessages();  // very useful
+  // client.enableHTTPWebUpdater();     // optional
+  // client.enableLastWillMessage("node-1/status", "offline");
+
+  Serial.println("Setup complete");
+}
+
+void loop() {
+  client.loop();
+
+  if (millis() - lastMsg > (messageFreq * 1000)) {
+    lastMsg = millis();
+
+
+    hum = dht.readHumidity();
+    temp = dht.readTemperature();
+
+    if (!isnan(hum) && !isnan(temp)) {
+      bool tempPub = client.publish("node-1/sensor/dht/temp", String(temp, 2));
+      bool humPub = client.publish("node-1/sensor/dht/hum", String(hum, 2));
+      Serial.printf("Temp: %.2f C | Humidity: %.2f %%\n", temp, hum);
+      Serial.print("Temp publish: ");
+      Serial.println(tempPub ? "OK" : "FAILED");
+      Serial.print("Hum publish: ");
+      Serial.println(humPub ? "OK" : "FAILED");
+    } else {
+      Serial.println("Cannot get DHT values right now");
+    }
+  }
+}
+
+void onConnectionEstablished() {
+  Serial.println("Connected to MQTT");
+
+  client.subscribe("node-1/VIn/red-led", [](const String &message) {
+    Serial.println("Received in node-1/VIn/red-led: " + message);
+    if (message == "on") {
+      digitalWrite(RED_LED, HIGH);
+    } else if (message == "off") {
+      digitalWrite(RED_LED, LOW);
+    } else {
+      Serial.println("Unknown message");
+    }
+  });
+
+  client.subscribe("node-1/VIn/yellow-led", [](const String &message) {
+    Serial.println("Received in node-1/VIn/yellow-led: " + message);
+    if (message == "on") {
+      digitalWrite(YELLOW_LED, HIGH);
+    } else if (message == "off") {
+      digitalWrite(YELLOW_LED, LOW);
+    } else {
+      Serial.println("Unknown message");
+    }
+  });
+
+  client.publish("node-1/status", "online");
+}
