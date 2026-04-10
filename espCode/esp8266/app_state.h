@@ -16,8 +16,9 @@ struct AppState{
   unsigned long lastDhtRead = 0;
   unsigned long lastMicRead = 0;
   unsigned long lastBuzzerBuzz = 0;
+  unsigned long lastSystemLEDCheck=0;
 
-
+  bool cloudAvailable = false;
 
   // testing purpose
   bool tempFakeValue = false;

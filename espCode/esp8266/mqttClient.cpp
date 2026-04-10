@@ -1,3 +1,7 @@
+#include "HardwareSerial.h"
+#include "wl_definitions.h"
+#include "ESP8266WiFi.h"
+#include "WiFiClient.h"
 #include "WString.h"
 #include "mqttClient.h"
 #include "config.h"
@@ -17,6 +21,13 @@ EspMQTTClient& mqttClient(){
 
 static AppState* mqttState;
 
+static void updateConnectionState() {
+  if (mqttState == nullptr) return;
+  bool mqttConnection = client.isMqttConnected();
+  bool wifiConnection = client.isWifiConnected();
+  mqttState -> cloudAvailable = mqttConnection && wifiConnection;
+}
+
 void mqtt_begin(AppState* appState){
   mqttState = appState;
   client.enableDebuggingMessages();
@@ -25,13 +36,27 @@ void mqtt_begin(AppState* appState){
 
 void mqtt_loop(){
   client.loop();
+  updateConnectionState();
 }
 
 void mqtt_publish(String topic, String message){
+  updateConnectionState();
+
+  if (mqttState == nullptr){
+    return;
+  }
+
+  if (!mqttState->cloudAvailable){
+    Serial.println("Not sending message, no cloud.");
+    return;
+  }
   client.publish(topic, message);
 }
 
+
 void onConnectionEstablished(){
+  updateConnectionState();
+
   mqtt_publish("node-1/status","online");
   // subscribe routes
   const String redLed_route = "node-1/VIn/red-led";

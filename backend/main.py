@@ -12,8 +12,10 @@ from mqttServer import MQTTServer
 from viewer import Viewer
 from discord_bot import DiscordBot
 from datalogger import DataLogger
-
-
+import os
+from dotenv import load_dotenv
+load_dotenv()
+TOKEN = os.getenv("TOKEN")
 
 logging.basicConfig(
     level=logging.INFO,

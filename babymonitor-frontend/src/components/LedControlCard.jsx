@@ -58,7 +58,7 @@ export function LedControlCard({
     <div className="card-stack">
       {showRedSwitch ? (
         <LedSwitch
-          label="Red"
+          label="Room Light"
           accentClass="red"
           checked={redEnabled}
           disabled={!canToggle}

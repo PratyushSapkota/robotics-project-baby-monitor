@@ -4,9 +4,9 @@
 
 #define DHTTYPE DHT11
 
-static const char* WIFI_SSID = "V";
-static const char* WIFI_PASSWORD = "53d|829U";
-static const char* MQTT_HOST = "192.168.137.63";
+static const char* WIFI_SSID = "";
+static const char* WIFI_PASSWORD = "";
+static const char* MQTT_HOST = "";
 static const char* MQTT_IDENTIFIER = "node-1";
 
 static const uint8_t RED_LED_PIN = D1;
@@ -21,6 +21,7 @@ static const uint8_t BUZZER_PIN = D4;
 
 static const unsigned long DHT_READ_INTERVAL = 30*1000;
 static const unsigned long MIC_READ_INTERVAL = 20;
+static const unsigned long SYSTEM_LED_CHECK_INTERVAL = 5 * 1000;
 
 static const unsigned long MIC_CYCLE = 10*1000;
 

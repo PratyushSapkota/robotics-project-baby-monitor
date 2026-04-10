@@ -4,3 +4,4 @@ jinja2
 amqtt
 discord.py
 requests
+python-dotenv
