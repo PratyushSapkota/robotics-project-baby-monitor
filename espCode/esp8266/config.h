@@ -4,9 +4,9 @@
 
 #define DHTTYPE DHT11
 
-static const char* WIFI_SSID = "";
-static const char* WIFI_PASSWORD = "";
-static const char* MQTT_HOST = "";
+static const char* WIFI_SSID = "goon";
+static const char* WIFI_PASSWORD = "goonpassword";
+static const char* MQTT_HOST = "192.168.229.46";
 static const char* MQTT_IDENTIFIER = "node-1";
 
 static const uint8_t RED_LED_PIN = D1;

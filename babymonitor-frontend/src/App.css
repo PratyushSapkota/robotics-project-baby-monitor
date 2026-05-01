@@ -691,6 +691,8 @@
   height: 100%;
   object-fit: cover;
   display: block;
+  transform: rotate(180deg);
+  transform-origin: center;
 }
 
 .config-modal-backdrop {
